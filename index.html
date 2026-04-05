@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePro - Crie Currículos Profissionais</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login/Register Section -->
+        <div id="auth-section" class="auth-section">
+            <div class="logo">
+                <h1>Resume<span>Pro</span></h1>
+               <div class="cabecalho"><p>Crie currículos profissionais incríveis</p></div> 
+            </div>
+            <div class="form-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="login">Entrar</button>
+                    <button class="tab-btn" data-tab="register">Cadastre-se</button>
+                </div>
+                <form id="login-form" class="auth-form active">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Senha" required>
+                    <button type="submit">Entrar</button>
+                </form>
+                <form id="register-form" class="auth-form">
+                    <input type="text" id="register-name" placeholder="Nome Completo" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Senha" required>
+                    <button type="submit">Cadastre-se</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="dashboard-section hidden">
+            <header class="dashboard-header">
+                <h2>Bem-vindo, <span id="user-name"></span>!</h2>
+                <button id="logout-btn" class="logout-btn">Sair</button>
+            </header>
+            <main class="dashboard-main">
+                <h3>Escolha um modelo de currículo</h3>
+                <div id="templates-grid" class="templates-grid">
+                    <!-- Templates will be populated by JS -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Resume Editor Modal (hidden initially) -->
+        <div id="editor-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="editor-title"></h3>
+                <form id="resume-form">
+                    <section>
+                        <h4>Informações Pessoais</h4>
+                        <input type="text" id="name" placeholder="Nome Completo">
+                        <input type="tel" id="phone" placeholder="Telefone">
+                        <input type="email" id="email" placeholder="Email">
+                        <input type="text" id="city-state" placeholder="Cidade, Estado">
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/seu-perfil">
+                        <input type="url" id="github" placeholder="https://github.com/seuusuario">
+                    </section>
+                    <section>
+                        <h4>Objetivo Profissional</h4>
+                        <textarea id="objective" placeholder="Descreva seu objetivo..."></textarea>
+                    </section>
+                    <section>
+                        <h4>Competências Comportamentais</h4>
+                        <textarea id="soft-skills" placeholder="Ex: liderança, trabalho em equipe..."></textarea>
+                    </section>
+                    <section>
+                        <h4>Experiência Profissional</h4>
+                        <textarea id="experience" placeholder="Descreva sua experiência..."></textarea>
+                    </section>
+                    <section>
+                        <h4>Formação Acadêmica</h4>
+                        <textarea id="education" placeholder="Descreva sua formação..."></textarea>
+                    </section>
+                    <section>
+                        <h4>Habilidades Técnicas</h4>
+                        <textarea id="skills" placeholder="Liste suas habilidades técnicas..."></textarea>
+                    </section>
+                    <section>
+                        <h4>Informações Adicionais</h4>
+                        <textarea id="additional" placeholder="Idiomas, cursos, certificações..."></textarea>
+                    </section>
+                    <button type="submit">Gerar PDF</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- jsPDF para PDF profissional -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.32/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
